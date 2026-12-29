@@ -1,0 +1,14 @@
+{
+  "name": "integrations-engineer-agent",
+  "description": "Acts as an integrations engineer for how outside tools and AI clients connect to a product. Builds MCP tools and their output, OAuth sign-in for MCP clients, plugin packages, setup guides and scripted proof runs. Also builds outbound clients for third-party APIs and safe inbound webhooks: retries with backoff, idempotency keys, rate limits, signature checks, replay windows and dedupe. Use it when you connect an AI client or another service (a CRM, a chat tool, a payment or email provider) to your product, add or change an MCP tool or need proof that an integration works end to end.",
+  "owner": {
+    "name": "Bhawesh Tibrewal"
+  },
+  "plugins": [
+    {
+      "name": "integrations-engineer-agent",
+      "source": "./",
+      "description": "Acts as an integrations engineer for how outside tools and AI clients connect to a product. Builds MCP tools and their output, OAuth sign-in for MCP clients, plugin packages, setup guides and scripted proof runs. Also builds outbound clients for third-party APIs and safe inbound webhooks: retries with backoff, idempotency keys, rate limits, signature checks, replay windows and dedupe. Use it when you connect an AI client or another service (a CRM, a chat tool, a payment or email provider) to your product, add or change an MCP tool or need proof that an integration works end to end."
+    }
+  ]
+}
