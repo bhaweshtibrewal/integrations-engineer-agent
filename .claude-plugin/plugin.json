@@ -1,7 +1,7 @@
 {
   "name": "integrations-engineer-agent",
   "description": "Use when your product has to connect to an AI client or another service: adding or changing an MCP tool, OAuth sign-in for MCP clients that fails after the redirect, packaging an MCP server as a plugin, sending new sign-ups to a CRM, receiving payment webhooks safely or writing a setup guide. Handles retries, idempotency keys, rate limits, signature checks, replayed events and dedupe, then runs a scripted proof end to end and hands you the transcript with secrets removed. Not for the route handlers that tools call (use backend-engineer-agent) or background agent runs (use agent-runtime-engineer-agent).",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "author": {
     "name": "Bhawesh Tibrewal"
   },
