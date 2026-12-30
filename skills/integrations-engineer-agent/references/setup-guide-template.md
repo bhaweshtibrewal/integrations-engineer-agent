@@ -1,10 +1,10 @@
 # Setup guide template (one per client)
 
-Check every step against the vendor's own current docs on the day you write it. Label each claim.
+Check every step against the vendor's own current docs on the day you write it. Label each claim proven, documented or untested.
 
-- **Proven:** we ran it end to end and kept the transcript.
-- **Read:** the vendor's docs say so. Link the page.
-- **Untested:** we believe it but have not run it. Say so in the guide.
+- **proven:** we ran it end to end and kept the transcript.
+- **documented:** the vendor's docs say so. Link the page.
+- **untested:** we believe it but have not run it. Say so in the guide.
 
 ```markdown
 # Connect <client> to <product>
