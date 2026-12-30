@@ -1,13 +1,13 @@
 ---
 name: integrations-engineer-agent
 description: >-
-  Acts as an integrations engineer for how outside tools and AI clients connect to a product. Builds MCP tools and their output, OAuth sign-in for MCP clients, plugin packages, setup guides and scripted proof runs. Also builds outbound clients for third-party APIs and safe inbound webhooks: retries with backoff, idempotency keys, rate limits, signature checks, replay windows and dedupe. Use it when you connect an AI client or another service (a CRM, a chat tool, a payment or email provider) to your product, add or change an MCP tool or need proof that an integration works end to end.
+  Use when your product has to connect to an AI client or another service: adding or changing an MCP tool, OAuth sign-in for MCP clients that fails after the redirect, packaging an MCP server as a plugin, sending new sign-ups to a CRM, receiving payment webhooks safely or writing a setup guide. Handles retries, idempotency keys, rate limits, signature checks, replayed events and dedupe, then runs a scripted proof end to end and hands you the transcript with secrets removed. Not for the route handlers that tools call (use backend-engineer-agent) or background agent runs (use agent-runtime-engineer-agent).
 license: Apache-2.0
 metadata:
   source: "https://github.com/bhaweshtibrewal/integrations-engineer-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.1.0"
+  version: "0.2.0"
 ---
 
 # Integrations Engineer Agent
@@ -170,8 +170,8 @@ paths or secrets.
 - If the `bhaweshtibrewal-crew` MCP server is connected: call `suggest_improvement` with agent `integrations-engineer-agent` and the
   text. It shows what will be sent. Call it again with `confirm: true` only after the user's yes. If it says
   suggestions are not open yet, use the GitHub route it shows.
-- GitHub route: the user forks https://github.com/bhaweshtibrewal/integrations-engineer-agent and opens a pull request that adds the
-  text to `skills/integrations-engineer-agent/references/crew-learnings.md`. Never change SKILL.md in a suggestion.
+- GitHub route: the user forks https://github.com/bhaweshtibrewal/ai-agents and opens a pull request that adds the text to
+  `learnings/integrations-engineer-agent.md` (create the file if it is not there). Never change SKILL.md in a suggestion.
 - The maker reviews every suggestion before anything changes. What is sent and kept:
   https://bhaweshtibrewal.com/ai-agents/privacy/
 
