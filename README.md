@@ -23,23 +23,6 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
 ## What it does
 
-**One customer, three confirmation mails.** Payment services send an event again when your answer is late. Sometimes two copies come at
-once. And anybody can post to your address. Your own tests send one polite event. The probe signs like the real sender and
-sends the rude ones to your test route:
-
-```text
-$ python3 scripts/webhook_probe.py http://127.0.0.1:8798/webhooks/stripe --as stripe --count "..."
-  FAIL       no signature at all: accepted (200)
-  FAIL       signed 10 minutes ago: accepted (200)
-  FAIL       one new event in five copies and one repeat: your count grew by 5, it must be 1
-5 FAIL, 0 NOT PROVEN, 3 ok.
-```
-
-Shortened, from the invented shop in this repo: start `sample_receiver.py --mistakes` beside it and see it yourself. It knows the
-signatures of Stripe, Paddle, GitHub, Slack, Shopify, Lemon Squeezy and Standard Webhooks. **It uses the network** for the one
-address you name and writes to that test database. It does not see events in the wrong order or work that fails after the answer.
-Without `--count` it cannot see double work and says so.
-
 <h3>A retry never makes a second contact</h3>
 
 <img align="right" src="assets/row-1.svg" alt="A retry never makes a second contact: quoted from the worked example" width="470">
@@ -76,6 +59,23 @@ It reads the log after a failed call to make sure no token was written there.
 
 <details>
 <summary><b>Everything it does, in full</b></summary>
+
+**One customer, three confirmation mails.** Payment services send an event again when your answer is late. Sometimes two copies come at
+once. And anybody can post to your address. Your own tests send one polite event. The probe signs like the real sender and
+sends the rude ones to your test route:
+
+```text
+$ python3 scripts/webhook_probe.py http://127.0.0.1:8798/webhooks/stripe --as stripe --count "..."
+  FAIL       no signature at all: accepted (200)
+  FAIL       signed 10 minutes ago: accepted (200)
+  FAIL       one new event in five copies and one repeat: your count grew by 5, it must be 1
+5 FAIL, 0 NOT PROVEN, 3 ok.
+```
+
+Shortened, from the invented shop in this repo: start `sample_receiver.py --mistakes` beside it and see it yourself. It knows the
+signatures of Stripe, Paddle, GitHub, Slack, Shopify, Lemon Squeezy and Standard Webhooks. **It uses the network** for the one
+address you name and writes to that test database. It does not see events in the wrong order or work that fails after the answer.
+Without `--count` it cannot see double work and says so.
 
 1. **The probe.** A good event, a changed one, no signature, a wrong secret, an old one, a repeat and five copies at once, against your own test route.
 2. **What each sender does.** Seven senders: what is signed, how long they wait, how often they try again and which id to keep. Read on 31 December 2026, with links.
