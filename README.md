@@ -2,12 +2,12 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.png">
-  <img src="assets/header-light.png" alt="Integrations Engineer Agent: MCP tools, OAuth sign-in and setup guides that are tested. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
+  <img src="assets/header-light.png" alt="Integrations Engineer Agent: Connect another service and prove that one payment is never counted twice. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
 </picture>
 
 # Integrations Engineer Agent: AI agent skill
 
-<h3>Connect your product to another service and see the proof that it works.</h3>
+<h3>Connect another service and prove that one payment is never counted twice.</h3>
 
 Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
@@ -15,7 +15,7 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
 <h3><a href="#quick-install">Install</a> &nbsp;·&nbsp; <a href="https://github.com/bhaweshtibrewal/ai-agents">The whole AI crew</a></h3>
 
-<p><picture><source media="(max-width: 600px)" srcset="assets/demo-phone.svg"><img src="assets/demo.svg" alt="From the worked example: a request to link sign-ups to a CRM, then the proof run with a replayed webhook that changes nothing." width="100%"></picture></p>
+<p><picture><source media="(max-width: 600px)" srcset="assets/demo-phone.svg"><img src="assets/demo.svg" alt="From the worked example: an invented shop's webhook counts one event five times and lets unsigned ones in, then passes after four edits." width="100%"></picture></p>
 
 </div>
 
@@ -23,19 +23,19 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
 ## What it does
 
-<h3>A retry never makes a second contact</h3>
+<h3>Each sender has its own rules</h3>
 
-<img align="right" src="assets/row-1.svg" alt="A retry never makes a second contact: quoted from the worked example" width="470">
+<img align="right" src="assets/row-1.svg" alt="Each sender has its own rules: quoted from the worked example" width="470">
 
-When the other service fails and recovers, the same key goes with each try, so it still makes one record.
+A table says what seven senders sign, how long they wait and what they send again.
 
 <br clear="all">
 
-<h3>Fake webhooks are refused</h3>
+<h3>A retry never makes a second contact</h3>
 
-<img align="right" src="assets/row-2.svg" alt="Fake webhooks are refused: quoted from the worked example" width="470">
+<img align="right" src="assets/row-2.svg" alt="A retry never makes a second contact: quoted from the worked example" width="470">
 
-The signature is checked before anything is read, and old events are turned away.
+When the other service fails and recovers, the same key goes with each try, so it still makes one record.
 
 <br clear="all">
 
