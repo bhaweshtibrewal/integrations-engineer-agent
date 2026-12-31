@@ -5,9 +5,9 @@
 Integrations Engineer Agent is part of Bhawesh Tibrewal's AI Crew (https://github.com/bhaweshtibrewal/ai-agents).
 Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/integrations-engineer-agent. Apache-2.0. See NOTICE.
 Made by Bhawesh Tibrewal (https://github.com/bhaweshtibrewal). Help: https://www.linkedin.com/in/bhaweshtibrewal
-Licence: Apache-2.0. Version: 0.5.0. The skill file is the source of truth for the workflow.
+Licence: Apache-2.0. Version: 0.6.0. The skill file is the source of truth for the workflow.
 
-Self-setup: on first use it reads .crew/profile.md and .crew/integrations-engineer-agent.md, detects what it can and asks at most 5 questions with defaults; "reconfigure" asks again.
+Self-setup: on first use it reads .crew/profile.md and .crew/integrations-engineer-agent.md, gives a first result, then asks at most 3 questions with defaults; "reconfigure" asks again.
 
 ## Use it with
 
@@ -21,10 +21,13 @@ Self-setup: on first use it reads .crew/profile.md and .crew/integrations-engine
 - [README](https://github.com/bhaweshtibrewal/integrations-engineer-agent/blob/main/README.md): what it does, example prompts, FAQ and every install route
 - [SKILL.md](https://github.com/bhaweshtibrewal/integrations-engineer-agent/blob/main/skills/integrations-engineer-agent/SKILL.md): the full workflow in Agent Skills format
 - [AGENTS.md](https://github.com/bhaweshtibrewal/integrations-engineer-agent/blob/main/AGENTS.md): the same workflow as plain instructions for agents that do not load skills
+- [webhook_probe.py](https://github.com/bhaweshtibrewal/integrations-engineer-agent/blob/main/skills/integrations-engineer-agent/scripts/webhook_probe.py): script the skill runs
+- [sample_receiver.py](https://github.com/bhaweshtibrewal/integrations-engineer-agent/blob/main/skills/integrations-engineer-agent/scripts/sample_receiver.py): script the skill runs
+- [webhook-senders.md](https://github.com/bhaweshtibrewal/integrations-engineer-agent/blob/main/skills/integrations-engineer-agent/references/webhook-senders.md): reference the skill loads on demand
+- [third-party-api-and-webhooks.md](https://github.com/bhaweshtibrewal/integrations-engineer-agent/blob/main/skills/integrations-engineer-agent/references/third-party-api-and-webhooks.md): reference the skill loads on demand
 - [mcp-tool-checklist.md](https://github.com/bhaweshtibrewal/integrations-engineer-agent/blob/main/skills/integrations-engineer-agent/references/mcp-tool-checklist.md): reference the skill loads on demand
 - [proof-run-script.md](https://github.com/bhaweshtibrewal/integrations-engineer-agent/blob/main/skills/integrations-engineer-agent/references/proof-run-script.md): reference the skill loads on demand
 - [setup-guide-template.md](https://github.com/bhaweshtibrewal/integrations-engineer-agent/blob/main/skills/integrations-engineer-agent/references/setup-guide-template.md): reference the skill loads on demand
-- [third-party-api-and-webhooks.md](https://github.com/bhaweshtibrewal/integrations-engineer-agent/blob/main/skills/integrations-engineer-agent/references/third-party-api-and-webhooks.md): reference the skill loads on demand
 - [worked-example.md](https://github.com/bhaweshtibrewal/integrations-engineer-agent/blob/main/skills/integrations-engineer-agent/references/worked-example.md): reference the skill loads on demand
 
 ## Install

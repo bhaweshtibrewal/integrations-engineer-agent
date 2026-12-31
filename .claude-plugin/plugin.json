@@ -1,7 +1,7 @@
 {
   "name": "integrations-engineer-agent",
-  "description": "Use when your product has to connect to an AI client or another service: adding or changing an MCP tool, OAuth sign-in for MCP clients that fails after the redirect, packaging an MCP server as a plugin, sending new sign-ups to a CRM, receiving payment webhooks safely or writing a setup guide. Handles retries, idempotency keys, rate limits, signature checks, replayed events and dedupe, then runs a scripted proof end to end and hands you the transcript with secrets removed. Not for the route handlers that tools call (use backend-engineer-agent) or background agent runs (use agent-runtime-engineer-agent).",
-  "version": "0.5.0",
+  "description": "Use when your product has to connect to an AI client or another service: receiving payment webhooks safely (Stripe, Paddle, GitHub, Slack, Shopify, Lemon Squeezy), a customer who is charged or mailed twice, sending new sign-ups to a CRM, adding or changing an MCP tool, OAuth sign-in for MCP clients that fails after the redirect or writing a setup guide. Has a probe that signs events like the real sender and sends your own test route a forged, an old and a repeated one plus five copies at once, then says what got through and what counted twice. Also handles retries, idempotency keys, rate limits and a scripted proof run with secrets removed. Not for the route handlers that tools call (use backend-engineer-agent) or background agent runs (use agent-runtime-engineer-agent).",
+  "version": "0.6.0",
   "author": {
     "name": "Bhawesh Tibrewal"
   },

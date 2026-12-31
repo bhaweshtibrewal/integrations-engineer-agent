@@ -1,7 +1,7 @@
 # Third-party APIs and webhooks
 
-Two halves: calls your product makes out to another service, and events another service sends in. Each rule has a
-test the builder writes.
+Calls your product makes to another service, and the traps around sign-in and checkout. The numbers are rules of thumb. Each rule
+has a test the builder writes.
 
 ## Outbound API clients
 
@@ -17,14 +17,13 @@ test the builder writes.
 
 ## Inbound webhooks
 
-| Rule | How | Test the builder writes |
-|---|---|---|
-| Signature first | Check the signature over the raw body before you parse it. Use a constant-time compare. | A body with one changed byte is refused with 401. |
-| Replay window | Refuse events whose signed timestamp is older than 5 minutes. | An event signed 10 minutes ago is refused. |
-| Dedupe | Store each event id. A repeat id returns 2xx and does nothing. | The same event sent twice changes state once. |
-| Fast 2xx, then queue | Return 2xx within a second, then process from a queue. | The handler returns before the slow job finishes. |
-| Dead-letter list | After the last retry, move the event to a dead-letter list with its error. Someone reviews it. | A job that always fails lands in the dead-letter list. |
-| Order | Do not assume events arrive in order. Read the current object from the vendor API when order matters. | An "updated" event before "created" still ends in the right state. |
+What each sender signs, waits for and repeats: `webhook-senders.md`. Prove the route with `scripts/webhook_probe.py`: it sends the
+forged, old, repeated and simultaneous events. Two things it cannot send:
+
+| Rule | Test the builder writes |
+|---|---|
+| After the last try of your own queue, the event goes to a list a person reads | A job that always fails lands in that list |
+| Events come in any order | An "updated" event before "created" still ends in the right state |
 
 ## Before you start
 

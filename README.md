@@ -11,7 +11,7 @@
 
 Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
-<a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-licence-dark.svg"><img src="assets/badge-licence-light.svg" alt="Licence: APACHE-2.0" height="30"></picture></a> <a href="CHANGELOG.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-version-dark.svg"><img src="assets/badge-version-light.svg" alt="Version: 0.5.0" height="30"></picture></a> <a href="https://www.npmjs.com/package/bhaweshtibrewal-crew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-mcp-dark.svg"><img src="assets/badge-mcp-light.svg" alt="Mcp: ON NPM" height="30"></picture></a> <a href="https://bhaweshtibrewal.com/ai-agents/integrations-engineer-agent/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-site-dark.svg"><img src="assets/badge-site-light.svg" alt="Website of the crew" height="30"></picture></a>
+<a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-licence-dark.svg"><img src="assets/badge-licence-light.svg" alt="Licence: APACHE-2.0" height="30"></picture></a> <a href="CHANGELOG.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-version-dark.svg"><img src="assets/badge-version-light.svg" alt="Version: 0.6.0" height="30"></picture></a> <a href="https://www.npmjs.com/package/bhaweshtibrewal-crew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-mcp-dark.svg"><img src="assets/badge-mcp-light.svg" alt="Mcp: ON NPM" height="30"></picture></a> <a href="https://bhaweshtibrewal.com/ai-agents/integrations-engineer-agent/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-site-dark.svg"><img src="assets/badge-site-light.svg" alt="Website of the crew" height="30"></picture></a>
 
 <h3><a href="#quick-install">Install</a> &nbsp;·&nbsp; <a href="https://github.com/bhaweshtibrewal/ai-agents">The whole AI crew</a></h3>
 
@@ -22,6 +22,23 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 **Integrations Engineer Agent** is a free, open-source AI agent skill. It builds and maintains MCP tools, OAuth sign-in for MCP clients, plugin packages, setup guides and scripted end-to-end checks. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
 
 ## What it does
+
+**One customer, three confirmation mails.** Payment services send an event again when your answer is late. Sometimes two copies come at
+once. And anybody can post to your address. Your own tests send one polite event. The probe signs like the real sender and
+sends the rude ones to your test route:
+
+```text
+$ python3 scripts/webhook_probe.py http://127.0.0.1:8798/webhooks/stripe --as stripe --count "..."
+  FAIL       no signature at all: accepted (200)
+  FAIL       signed 10 minutes ago: accepted (200)
+  FAIL       one new event in five copies and one repeat: your count grew by 5, it must be 1
+5 FAIL, 0 NOT PROVEN, 3 ok.
+```
+
+Shortened, from the invented shop in this repo: start `sample_receiver.py --mistakes` beside it and see it yourself. It knows the
+signatures of Stripe, Paddle, GitHub, Slack, Shopify, Lemon Squeezy and Standard Webhooks. **It uses the network** for the one
+address you name and writes to that test database. It does not see events in the wrong order or work that fails after the answer.
+Without `--count` it cannot see double work and says so.
 
 <h3>A retry never makes a second contact</h3>
 
@@ -60,23 +77,14 @@ It reads the log after a failed call to make sure no token was written there.
 <details>
 <summary><b>Everything it does, in full</b></summary>
 
-The skill walks your agent through integration work:
+1. **The probe.** A good event, a changed one, no signature, a wrong secret, an old one, a repeat and five copies at once, against your own test route.
+2. **What each sender does.** Seven senders: what is signed, how long they wait, how often they try again and which id to keep. Read on 31 December 2026, with links.
+3. **Calls to another service.** Time limits, tries, one key per action and a test for each rule.
+4. **MCP tools.** A field before a new tool, limits on every input and a test as an outsider.
+5. **Sign-in and checkout traps.** Two authentication methods in one request, overlays per host.
+6. **Guides and proof runs.** Each claim proven, documented or untested.
 
-1. Read the MCP route, the tool list and how requests are admitted.
-2. Change what a tool returns by shaping route output, never copying route logic.
-3. Add a tool only when asked, with bounds, annotations and a count sweep.
-4. Build OAuth sign-in for MCP clients to the current spec, with independent review.
-5. Keep plugin packages and starters in sync with the live server.
-6. Write setup guides with every claim labelled proven, documented or untested.
-7. Script a proof run against a test workspace.
-8. Build outbound third-party API clients and safe inbound webhooks, each rule with a test.
-9. Hand back tests, the proof transcript and review flags.
-10. **Sign-in and checkout proof.** One client-auth method per token request, proof on the real provider and checkout
-    called live only after the overlay opens on that host.
-11. **Self-setup.** On first use it reads `.crew/profile.md` and `.crew/integrations-engineer-agent.md`, detects what
-    it can and asks at most 5 questions with defaults (never a secret, never over your edits).
-
-It writes code, tests, plugin files, guide drafts and proof transcripts. It never publishes without your go.
+It writes code, tests, proof runs and guide drafts. It never publishes without your go.
 
 </details>
 
@@ -109,29 +117,28 @@ Setup lines for other clients are in the [MCP server README](https://github.com/
 
 ## First run
 
-Install it and ask for a task. The first time, it looks for `.crew/profile.md` (facts every crew member shares) and
-`.crew/integrations-engineer-agent.md` (this role's answers). If they are missing it detects what it can from your
-project, asks at most 5 short questions with a default for each and shows what it will save before saving it. Say
-"skip" to use the defaults and get the task done now, or "reconfigure" later to change the answers. It never stores a
-secret (only the name of an environment variable) and never overwrites a line you edited.
+You get a first result from what you paste or point at, before any question. Then the skill reads `.crew/profile.md` (shared
+by every crew member) and `.crew/integrations-engineer-agent.md` if they exist, asks at most 3 short questions with defaults and offers to
+save the answers: which sender and route, the name of the variable with the test secret and a command that counts rows in the test database. Skip any question, or say "reconfigure" later. No secrets are
+stored, only environment variable names.
 
 ## How it works
 
-1. The skill is one folder: `skills/integrations-engineer-agent/SKILL.md` plus 5 reference files that load only when a step needs them.
+1. The skill is one folder: `skills/integrations-engineer-agent/SKILL.md` plus 6 reference files that load only when a step needs them.
 2. The agent loads it when a request matches the skill's description, or when it is asked for by name.
 3. It follows the written workflow step by step and asks only for what is missing.
-4. The skill is plain Markdown: no binary, no background process and no account.
+4. The skill is Markdown and two Python scripts (standard library). The probe uses the network, for the one address you name. No binary, no background process and no account.
 
 ## Rules it follows
 
 From `SKILL.md`, word for word:
 
-- Work in short, plain sentences.
-- Ask only what you need. If the user gave enough, go ahead and say what you assumed.
-- Never invent facts, numbers or quotes.
-- A tool never shows more than the route behind it would show the same caller.
-- Never re-implement a route inside a tool. Call the route's handler.
-- Prefer extending what an existing tool returns over adding a new tool. The tool list is a public claim.
+- Never invent facts, numbers or quotes. A sender's limit comes with its link and date.
+- Never print a token, client secret or key. Never ask for one in the chat.
+- Test mode only. Never point a test at live customers or a live database.
+- A tool never shows more than the route behind it would show the same caller. Call the route's handler, never copy it.
+- One client-authentication method per token request. Prove each sign-in provider on the real service.
+- Checkout is live only after a real overlay opened on that exact host.
 
 </details>
 
@@ -142,22 +149,22 @@ From `SKILL.md`, word for word:
 
 The skill loads when a request looks like one of these:
 
+- "A customer got two confirmation mails for one payment."
+- "Receive the payment provider's webhooks safely."
+- "Is our Stripe webhook route safe?"
+- "Connect our app to our CRM so new sign-ups appear as contacts."
 - "Add a field to what our search tool returns."
-- "Add a new MCP tool for creating tasks."
-- "Package our MCP server as a plugin for a coding agent."
+- "OAuth sign-in for MCP clients fails after the redirect."
 - "Write a setup guide for connecting a desktop AI client."
 - "Prove that a given client really works with our server, end to end."
-- "OAuth sign-in for MCP clients fails after the redirect."
-- "Connect our app to our CRM so new sign-ups appear as contacts."
-- "Receive the payment provider's webhooks safely."
 
 ## Example prompts
 
 ```text
-Our list_tasks MCP tool should also return each task's due date. Only members may see it. Make the change and prove an outsider cannot.
-Write a setup guide for connecting a desktop AI client to our MCP server with an API key, then script a proof run against our test workspace.
+Test our Stripe webhook route at http://127.0.0.1:3000/webhooks/stripe. The test secret is in WEBHOOK_SECRET. Fix what fails and run it again.
+Add a webhook route for Paddle to this app. One event must never count twice, even when two copies arrive together. Prove it.
 When someone signs up, create a contact in our CRM. Retry safely and never create the same contact twice.
-Add a webhook route for our payment provider. Check the signature first and dedupe by event id.
+Our list_tasks MCP tool should also return each task's due date. Only members may see it. Make the change and prove an outsider cannot.
 ```
 
 </details>
@@ -279,9 +286,9 @@ Installer commands change between versions. If one fails, check it against your 
 
 ```text
 skills/integrations-engineer-agent/SKILL.md          the workflow (Agent Skills format)
-skills/integrations-engineer-agent/references/mcp-tool-checklist.md   reference
-skills/integrations-engineer-agent/references/proof-run-script.md   reference
-skills/integrations-engineer-agent/references/setup-guide-template.md   reference
+skills/integrations-engineer-agent/references/       tables, templates and the worked example
+skills/integrations-engineer-agent/scripts/          the scripts the skill runs
+tests/                            plain-assert tests (python3 tests/run_all.py)
 AGENTS.md                         the same workflow for other agents
 tools/check_repo.py               lint: leaks, ids, contact details, house style
 .claude-plugin/plugin.json        plugin manifest
@@ -300,6 +307,7 @@ CITATION.cff                      how to cite this repo
 export CHECK_BANNED_WORDS=path/to/banned-words.txt   # your own private list, one word per line, never committed
 python3 tools/check_repo.py --generic   # --generic: the video-study checks (post ids, view counts, captions) are off
 gitleaks detect --source .
+python3 tests/run_all.py   # the tests: standard library only
 pip install skills-ref && agentskills validate skills/integrations-engineer-agent   # the skills-ref package installs agentskills
 ```
 

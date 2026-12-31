@@ -1,4 +1,57 @@
-# Worked example: new sign-ups become CRM contacts
+# Worked example: a paid order that counted five times
+
+Invented shop, "Kiln & Clay": one founder, a small web app, Stripe's signature format. The run is real: start
+`scripts/sample_receiver.py --mistakes` and probe it, then start it again without `--mistakes`.
+
+**She says:** "Payments work. Last week one customer got three confirmation mails."
+
+**First run, against the test database:**
+
+```text
+$ python3 scripts/webhook_probe.py http://127.0.0.1:8798/webhooks/stripe --as stripe \
+    --count "sqlite3 shop.db 'select count(*) from orders'"
+stripe events to http://127.0.0.1:8798/webhooks/stripe
+  ok         a correctly signed event is accepted (200, 0.2 s)
+  FAIL       the same event with other spacing and an accent is refused (400)
+             The signature is checked on parsed and rewritten JSON. Use the raw bytes, or real events fail now and then
+  ok         one changed digit: refused (400)
+  FAIL       no signature at all: accepted (200)
+             A missing header must be refused, not skipped
+  ok         a signature made with another secret: refused (400)
+  FAIL       signed 10 minutes ago: accepted (200)
+             Refuse a time stamp that is more than 5 minutes away from now
+  FAIL       refused events still changed your data: the count went from 1 to 3
+             Do the check before the work
+  FAIL       one new event in five copies and one repeat: your count grew by 5, it must be 1
+             A look first and an insert after lets two copies through. Put a UNIQUE rule on the event id and insert that first
+5 FAIL, 0 NOT PROVEN, 3 ok. Not tested: wrong order, work lost after the answer, the sender's own settings.
+```
+
+**What the agent says.** "Two of these cost money. Anyone who knows the address can create a paid order, because a request
+without a signature is let through. And two copies at the same moment both count, which is what your customer saw: your code
+looks for the id first and stores it after the mail went out. The other lines are the reason some real events fail."
+
+**Four edits:** raw bytes before the parser, a missing header is refused, a time stamp older than 5 minutes is refused, the event
+id goes into a table with a primary key in the same transaction as the order.
+
+**Second run:**
+
+```text
+stripe events to http://127.0.0.1:8798/webhooks/stripe
+  ok         a correctly signed event is accepted (200, 0.0 s)
+  ok         the signature is checked on the raw bytes (other spacing and an accent pass)
+  ok         one changed digit: refused (400)
+  ok         no signature at all: refused (400)
+  ok         a signature made with another secret: refused (400)
+  ok         signed 10 minutes ago: refused (400)
+  ok         the same event later, then a new one five times at once: counted once
+0 FAIL, 0 NOT PROVEN, 7 ok. Not tested: wrong order, work lost after the answer, the sender's own settings.
+```
+
+**Still open, said plainly:** wrong order of events, mails that fail after the answer and whether the live endpoint has the live
+secret. She sends one test event from the sender's dashboard to the live address and reads its answer there.
+
+# The other direction: new sign-ups become CRM contacts
 
 Invented company, vendor and numbers.
 

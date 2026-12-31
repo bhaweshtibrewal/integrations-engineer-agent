@@ -2,6 +2,14 @@
 
 All notable changes to Integrations Engineer are listed here. Versions follow semantic versioning.
 
+## v0.6.0
+
+- New: `scripts/webhook_probe.py` signs events like Stripe, Paddle, GitHub, Slack, Shopify, Lemon Squeezy or Standard Webhooks and sends your own test route a changed, an unsigned, an old and a repeated one plus five copies at once. It uses the network for the one address you name. Tests included.
+- New: `scripts/sample_receiver.py`, an invented shop's route with mistakes or repaired, to try the probe on.
+- New: `references/webhook-senders.md`: what seven senders sign, how long they wait, what they send again and which id to keep. Read on 31 December 2026, with links.
+- Changed: one person is the default. `SKILL.md` starts with a result and is shorter.
+- The checks on GitHub run the tests.
+
 ## v0.5.0
 
 - When a task belongs to another agent and the crew's MCP server is not connected, this agent names the one that fits and asks before it opens anything. It never follows a web page.
