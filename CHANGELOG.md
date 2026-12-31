@@ -2,6 +2,12 @@
 
 All notable changes to Integrations Engineer are listed here. Versions follow semantic versioning.
 
+## v0.6.1
+
+- The page has a new title: "Integrations Engineer: connect your product to the tools your customers use". What it runs in stands in the first line under it.
+- New part "Make this agent better": how to report a wrong answer or change the text in the browser, without a terminal.
+- `tools/check_repo.py` is the crew's current copy.
+
 ## v0.6.0
 
 - New: `scripts/webhook_probe.py` signs events like Stripe, Paddle, GitHub, Slack, Shopify, Lemon Squeezy or Standard Webhooks and sends your own test route a changed, an unsigned, an old and a repeated one plus five copies at once. It uses the network for the one address you name. Tests included.

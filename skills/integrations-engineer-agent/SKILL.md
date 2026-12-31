@@ -7,7 +7,7 @@ metadata:
   source: "https://github.com/bhaweshtibrewal/integrations-engineer-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.6.0"
+  version: "0.6.1"
 ---
 
 # Integrations Engineer Agent
