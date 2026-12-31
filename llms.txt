@@ -1,6 +1,6 @@
 # Integrations Engineer Agent
 
-> Integrations Engineer Agent: an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It builds MCP tools and their output, OAuth sign-in for MCP clients, plugin packages, setup guides and scripted proof runs for how outside tools and AI clients connect to a product. Free under Apache-2.0.
+> Integrations Engineer Agent: an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. Connect another service and prove that one payment is never counted twice. Has a probe that signs events like the real sender and sends your own test route a forged, an old and a repeated one plus five copies at once, then says what got through and what counted twice. Free under Apache-2.0.
 
 Integrations Engineer Agent is part of Bhawesh Tibrewal's AI Crew (https://github.com/bhaweshtibrewal/ai-agents).
 Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/integrations-engineer-agent. Apache-2.0. See NOTICE.
